@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Live Dashboard — Intellibin</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span class="logo-icon">🗑️</span><span>Intelli<strong>bin</strong></span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html" class="active">Dashboard</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="alerts.html">Alerts</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="alerts.html" class="btn-nav">View Alerts →</a>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  <div class="page-header">
+    <div>
+      <h1>Live Dashboard</h1>
+      <p>Real-time fill levels across all deployed Intellibin units · Auto-refreshes every 5s</p>
+    </div>
+    <div style="display:flex;gap:1rem;align-items:center;">
+      <div class="live-badge"><div class="live-dot"></div> Live Feed</div>
+      <span id="lastUpdated" style="font-size:0.78rem;color:var(--text3);">Updated just now</span>
+    </div>
+  </div>
+
+  <!-- KPI CARDS -->
+  <div class="dashboard-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Bins</div>
+      <div class="kpi-value blue" id="kpiTotal">12</div>
+      <div class="kpi-sub">Across 4 zones</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Bins Needing Collection</div>
+      <div class="kpi-value orange" id="kpiAlert">3</div>
+      <div class="kpi-sub">Above 80% threshold</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Critical Bins</div>
+      <div class="kpi-value red" id="kpiCritical">1</div>
+      <div class="kpi-sub">Above 90% — urgent</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Avg Fill Level</div>
+      <div class="kpi-value green" id="kpiAvg">54%</div>
+      <div class="kpi-sub">Across all units</div>
+    </div>
+  </div>
+
+  <!-- BIN TILES -->
+  <div class="bins-section">
+    <h2>All Bins — Zone Overview</h2>
+    <div class="bins-grid" id="binsGrid"></div>
+  </div>
+
+  <!-- CHARTS -->
+  <div class="chart-section">
+    <div class="chart-card">
+      <h3>📈 Fill Level History — BIN-001 (Last 24h)</h3>
+      <canvas id="fillChart" height="200"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>🥧 Zone Distribution</h3>
+      <canvas id="zoneChart" height="200"></canvas>
+    </div>
+  </div>
+
+  <!-- RECENT ACTIVITY -->
+  <div class="bins-section">
+    <h2>Recent Telemetry Log</h2>
+    <div id="telemetryLog" style="display:flex;flex-direction:column;gap:0.5rem;"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span class="logo-icon">🗑️</span> <strong>Intellibin</strong><p>Smart Waste Intelligence</p></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a><a href="alerts.html">Alerts</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-credit">Built by <strong>Tannu Yadav</strong> · VIT-AP · 2026</div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

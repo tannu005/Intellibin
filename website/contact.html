@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — Intellibin</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span class="logo-icon">🗑️</span><span>Intelli<strong>bin</strong></span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="alerts.html">Alerts</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <a href="dashboard.html" class="btn-nav">Live Dashboard →</a>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+<div class="contact-page">
+  <div class="section-label">Get In Touch</div>
+  <h1>Contact Us</h1>
+  <p style="color:var(--text2);margin-bottom:0.5rem;">Interested in deploying Intellibin in your city? Want to collaborate or report an issue? Reach out below.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin:2rem 0;">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-align:center;">
+      <div style="font-size:1.75rem;margin-bottom:0.5rem;">📧</div>
+      <div style="font-size:0.82rem;color:var(--text3);">Email</div>
+      <div style="font-size:0.88rem;font-weight:600;margin-top:0.25rem;">ytannu1410@gmail.com</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-align:center;">
+      <div style="font-size:1.75rem;margin-bottom:0.5rem;">🐙</div>
+      <div style="font-size:0.82rem;color:var(--text3);">GitHub</div>
+      <div style="font-size:0.88rem;font-weight:600;margin-top:0.25rem;">github.com/tannu005</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-align:center;">
+      <div style="font-size:1.75rem;margin-bottom:0.5rem;">🎓</div>
+      <div style="font-size:0.82rem;color:var(--text3);">Institution</div>
+      <div style="font-size:0.88rem;font-weight:600;margin-top:0.25rem;">VIT-AP University, 2027</div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name *</label>
+        <input type="text" id="name" placeholder="Riya Sharma" />
+      </div>
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="email" id="email" placeholder="you@example.com" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Subject</label>
+      <select id="subject">
+        <option value="">Select a topic...</option>
+        <option>Municipal Deployment Enquiry</option>
+        <option>Technical Support</option>
+        <option>Research Collaboration</option>
+        <option>Bug Report</option>
+        <option>General Question</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message *</label>
+      <textarea id="message" placeholder="Tell us about your use case or question..."></textarea>
+    </div>
+    <button class="btn-primary" onclick="handleSubmit()" style="align-self:flex-start;">Send Message →</button>
+    <div class="form-success" id="formSuccess">
+      ✅ Message sent! We'll get back to you within 24 hours.
+    </div>
+  </div>
+</div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span class="logo-icon">🗑️</span> <strong>Intellibin</strong><p>Smart Waste Intelligence</p></div>
+    <div class="footer-links"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="alerts.html">Alerts</a></div>
+    <div class="footer-credit">Built by <strong>Tannu Yadav</strong> · VIT-AP · 2026</div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function handleSubmit() {
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const msg = document.getElementById('message').value.trim();
+  if (!name || !email || !msg) { alert('Please fill in all required fields.'); return; }
+  document.getElementById('formSuccess').style.display = 'block';
+  setTimeout(() => document.getElementById('formSuccess').style.display = 'none', 5000);
+}
+</script>
+</body>
+</html>

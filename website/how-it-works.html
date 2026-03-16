@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>How It Works — Intellibin</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span class="logo-icon">🗑️</span><span>Intelli<strong>bin</strong></span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="how-it-works.html" class="active">How It Works</a></li>
+      <li><a href="alerts.html">Alerts</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="dashboard.html" class="btn-nav">Live Dashboard →</a>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+<div class="how-page">
+  <div class="section-label">Technical Breakdown</div>
+  <h1>How Intellibin Works</h1>
+  <p class="intro">Intellibin combines embedded hardware, IoT connectivity, and cloud analytics into a seamless waste-monitoring pipeline. Here's a complete walkthrough of every layer — from the physical sensor to the web dashboard.</p>
+
+  <!-- COMPONENTS -->
+  <div class="section-label" style="margin-bottom:1rem;">Hardware Components</div>
+  <div class="component-grid" style="margin-bottom:3rem;">
+    <div class="component-card"><div class="icon">🔌</div><h4>ESP32</h4><p>Main MCU with built-in WiFi & Bluetooth. Runs the firmware loop.</p></div>
+    <div class="component-card"><div class="icon">📡</div><h4>HC-SR04</h4><p>Ultrasonic sensor. Measures distance to waste surface with ±2.4% accuracy.</p></div>
+    <div class="component-card"><div class="icon">👁️</div><h4>IR Sensor</h4><p>Detects proximity at bin mouth to trigger lid actuation.</p></div>
+    <div class="component-card"><div class="icon">⚙️</div><h4>SG90 Servo</h4><p>Micro servo motor drives lid open/close in under 50ms.</p></div>
+    <div class="component-card"><div class="icon">☁️</div><h4>ThingSpeak</h4><p>IoT cloud platform for receiving, storing, and visualising sensor data.</p></div>
+    <div class="component-card"><div class="icon">🔋</div><h4>Power</h4><p>5V USB or LiPo battery with deep-sleep support for low-power use.</p></div>
+  </div>
+
+  <!-- STEPS -->
+  <div class="section-label" style="margin-bottom:1rem;">Step-by-Step Flow</div>
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>Ultrasonic Fill-Level Sensing</h3>
+        <p>The HC-SR04 ultrasonic sensor is mounted at the top of the bin. It continuously emits a 40kHz sound pulse. The ESP32 measures the time taken for the echo to return and calculates the distance to the waste surface. Fill percentage = <code>((BIN_HEIGHT - distance) / BIN_HEIGHT) × 100</code>.</p>
+        <div class="code-block"><pre>
+// Read distance from HC-SR04
+long readDistance() {
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+  long duration = pulseIn(ECHO_PIN, HIGH);
+  return duration * 0.034 / 2; // cm
+}
+
+int getFillPercent(long dist) {
+  int fill = ((BIN_HEIGHT - dist) * 100) / BIN_HEIGHT;
+  return constrain(fill, 0, 100);
+}</pre></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>IR-Triggered Contactless Lid</h3>
+        <p>An IR proximity sensor at the bin's mouth detects when a user approaches (object within 15cm). The ESP32 immediately commands the SG90 servo to rotate 90° and open the lid. After 3 seconds of inactivity, the lid automatically closes. Total open latency is under 50ms.</p>
+        <div class="code-block"><pre>
+// Lid control with SG90 servo
+void checkLid() {
+  int irVal = digitalRead(IR_PIN);
+  if (irVal == LOW) {       // Object detected
+    servo.write(90);        // Open lid
+    lidOpenTime = millis();
+  }
+  if (millis() - lidOpenTime > 3000) {
+    servo.write(0);         // Close lid
+  }
+}</pre></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>WiFi + ThingSpeak Data Push</h3>
+        <p>Every 5 seconds, the ESP32 sends the fill percentage, temperature, and bin ID to ThingSpeak via HTTP GET request. ThingSpeak logs each reading as a timestamped data point and makes it available via its REST API for the dashboard to consume.</p>
+        <div class="code-block"><pre>
+// Push data to ThingSpeak
+void pushToThingSpeak(int fill, float temp) {
+  if (WiFi.status() == WL_CONNECTED) {
+    HTTPClient http;
+    String url = "http://api.thingspeak.com/update?api_key=";
+    url += WRITE_API_KEY;
+    url += "&field1=" + String(fill);
+    url += "&field2=" + String(temp);
+    http.begin(url);
+    int code = http.GET();
+    http.end();
+  }
+}</pre></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>Threshold-Based Municipal Alerts</h3>
+        <p>When fill level exceeds 80%, the system flags the bin as requiring collection and triggers an alert. In a production deployment, this fires an HTTP POST to a municipal API endpoint or sends an SMS/email notification via a service like Twilio or SendGrid.</p>
+        <div class="code-block"><pre>
+// Alert logic
+void checkAlertThreshold(int fill, String binID) {
+  if (fill >= 80 && !alertSent) {
+    Serial.println("ALERT: " + binID + " is " + fill + "% full");
+    sendMunicipalAlert(binID, fill);
+    alertSent = true;
+  }
+  if (fill < 70) { alertSent = false; } // Reset after collection
+}
+
+void sendMunicipalAlert(String binID, int fill) {
+  // POST to municipal REST endpoint
+  HTTPClient http;
+  http.begin(ALERT_ENDPOINT);
+  http.addHeader("Content-Type","application/json");
+  String body = "{\"bin\":\""+binID+"\",\"fill\":"+fill+"}";
+  http.POST(body);
+  http.end();
+}</pre></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <h3>Web Dashboard (This Website)</h3>
+        <p>The web dashboard polls ThingSpeak's public REST API every 5 seconds to fetch the latest fill data. It renders live bin tiles, fill-level history charts, KPI cards, and telemetry logs — giving municipal teams full visibility without any app installation.</p>
+        <div class="code-block"><pre>
+// Fetch latest data from ThingSpeak
+async function fetchBinData(channelId, apiKey) {
+  const url = `https://api.thingspeak.com/channels/${channelId}
+    /feeds/last.json?api_key=${apiKey}`;
+  const res = await fetch(url);
+  const data = await res.json();
+  return {
+    fill: parseInt(data.field1),
+    temp: parseFloat(data.field2),
+    time: data.created_at
+  };
+}</pre></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <h3>Deep Sleep for Power Efficiency</h3>
+        <p>Between sensor reads, the ESP32 enters deep sleep mode, cutting power consumption to ~10µA. It wakes every 5 seconds via a timer interrupt, reads sensors, pushes data, and sleeps again. This dramatically extends battery life for off-grid deployments.</p>
+        <div class="code-block"><pre>
+#define SLEEP_DURATION 5000000 // 5 seconds in microseconds
+
+void setup() {
+  // ... run sensor logic and push data ...
+  readAndPushData();
+  // Then sleep
+  esp_sleep_enable_timer_wakeup(SLEEP_DURATION);
+  esp_deep_sleep_start();
+}</pre></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- WIRING TABLE -->
+  <div style="margin-top:3rem;">
+    <div class="section-label" style="margin-bottom:1rem;">Wiring Reference</div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;">
+      <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+        <thead>
+          <tr style="background:var(--bg3);">
+            <th style="padding:0.9rem 1.25rem;text-align:left;color:var(--text2);font-weight:600;">Component</th>
+            <th style="padding:0.9rem 1.25rem;text-align:left;color:var(--text2);font-weight:600;">Pin</th>
+            <th style="padding:0.9rem 1.25rem;text-align:left;color:var(--text2);font-weight:600;">ESP32 GPIO</th>
+            <th style="padding:0.9rem 1.25rem;text-align:left;color:var(--text2);font-weight:600;">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-top:1px solid var(--border);">
+            <td style="padding:0.75rem 1.25rem;">HC-SR04</td><td style="padding:0.75rem 1.25rem;color:var(--green);">TRIG</td><td style="padding:0.75rem 1.25rem;">GPIO 5</td><td style="padding:0.75rem 1.25rem;color:var(--text3);">Output pin</td>
+          </tr>
+          <tr style="border-top:1px solid var(--border);">
+            <td style="padding:0.75rem 1.25rem;">HC-SR04</td><td style="padding:0.75rem 1.25rem;color:var(--green);">ECHO</td><td style="padding:0.75rem 1.25rem;">GPIO 18</td><td style="padding:0.75rem 1.25rem;color:var(--text3);">Input pin — use voltage divider for 3.3V</td>
+          </tr>
+          <tr style="border-top:1px solid var(--border);">
+            <td style="padding:0.75rem 1.25rem;">IR Sensor</td><td style="padding:0.75rem 1.25rem;color:var(--teal);">OUT</td><td style="padding:0.75rem 1.25rem;">GPIO 19</td><td style="padding:0.75rem 1.25rem;color:var(--text3);">Digital input</td>
+          </tr>
+          <tr style="border-top:1px solid var(--border);">
+            <td style="padding:0.75rem 1.25rem;">SG90 Servo</td><td style="padding:0.75rem 1.25rem;color:var(--orange);">PWM</td><td style="padding:0.75rem 1.25rem;">GPIO 21</td><td style="padding:0.75rem 1.25rem;color:var(--text3);">PWM output — 50Hz</td>
+          </tr>
+          <tr style="border-top:1px solid var(--border);">
+            <td style="padding:0.75rem 1.25rem;">All Sensors</td><td style="padding:0.75rem 1.25rem;color:var(--red);">VCC</td><td style="padding:0.75rem 1.25rem;">5V / 3.3V</td><td style="padding:0.75rem 1.25rem;color:var(--text3);">Check datasheet for each sensor</td>
+          </tr>
+          <tr style="border-top:1px solid var(--border);">
+            <td style="padding:0.75rem 1.25rem;">All Sensors</td><td style="padding:0.75rem 1.25rem;">GND</td><td style="padding:0.75rem 1.25rem;">GND</td><td style="padding:0.75rem 1.25rem;color:var(--text3);">Common ground</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div style="margin-top:3rem;display:flex;gap:1rem;flex-wrap:wrap;">
+    <a href="dashboard.html" class="btn-primary">View Live Dashboard</a>
+    <a href="alerts.html" class="btn-secondary">Alert Logs</a>
+  </div>
+</div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span class="logo-icon">🗑️</span> <strong>Intellibin</strong><p>Smart Waste Intelligence</p></div>
+    <div class="footer-links"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="contact.html">Contact</a></div>
+    <div class="footer-credit">Built by <strong>Tannu Yadav</strong> · VIT-AP · 2026</div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

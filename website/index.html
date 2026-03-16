@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Intellibin — Smart Waste Intelligence</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a class="logo" href="index.html">
+      <span class="logo-icon">🗑️</span>
+      <span>Intelli<strong>bin</strong></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="alerts.html">Alerts</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="dashboard.html" class="btn-nav">Live Dashboard →</a>
+    <button class="hamburger" id="hamburger">&#9776;</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-content">
+    <span class="hero-badge">🌿 Smart City Ready</span>
+    <h1>Waste Management,<br/><span class="gradient-text">Reimagined.</span></h1>
+    <p class="hero-sub">Intellibin is a cloud-connected IoT smart bin that monitors fill levels in real time, automates lid actuation, and alerts municipal teams — cutting collection costs by up to <strong>30%</strong>.</p>
+    <div class="hero-actions">
+      <a href="dashboard.html" class="btn-primary">View Live Dashboard</a>
+      <a href="how-it-works.html" class="btn-secondary">How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">±2.4%</span><span class="stat-label">Fill Accuracy</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">&lt;50ms</span><span class="stat-label">Lid Response</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">30%</span><span class="stat-label">Cost Reduction</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">Cloud Uptime</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="bin-card">
+      <div class="bin-card-header">
+        <span class="bin-dot green"></span>
+        <span>BIN-007 · Zone A</span>
+        <span class="bin-live">● LIVE</span>
+      </div>
+      <div class="bin-illustration">
+        <div class="bin-body">
+          <div class="bin-fill" id="heroFill" style="height:62%">
+            <span class="fill-pct">62%</span>
+          </div>
+        </div>
+        <div class="bin-lid" id="heroLid"></div>
+      </div>
+      <div class="bin-info-row">
+        <span>📍 Sector 4, Block B</span>
+        <span class="status-ok">Operational</span>
+      </div>
+      <div class="bin-metric-row">
+        <div class="bm"><label>Temp</label><value>28°C</value></div>
+        <div class="bm"><label>Last Emptied</label><value>6h ago</value></div>
+        <div class="bm"><label>Signal</label><value>WiFi ✓</value></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-label">Core Features</div>
+  <h2>Built for the Real World</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">📡</div>
+      <h3>Ultrasonic Fill Sensing</h3>
+      <p>HC-SR04 sensor continuously measures waste level with ±2.4% accuracy. Readings update every 5 seconds to ThingSpeak cloud dashboard.</p>
+    </div>
+    <div class="feature-card highlight">
+      <div class="feature-icon">🤖</div>
+      <h3>Contactless Lid Actuation</h3>
+      <p>IR proximity sensor triggers SG90 servo motor to open/close lid in under 50ms — fully touchless and hygienic for public spaces.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">☁️</div>
+      <h3>Real-Time Cloud Telemetry</h3>
+      <p>ESP32 streams live sensor data via REST API to ThingSpeak. View fill levels, alerts, and history from any device, anywhere.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔔</div>
+      <h3>Automated Municipal Alerts</h3>
+      <p>When fill level exceeds threshold (default 80%), an alert is automatically dispatched to the municipal team — no manual monitoring needed.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Analytics Dashboard</h3>
+      <p>Track fill-rate trends, collection frequency, cost savings per zone, and waste category statistics through an intuitive web dashboard.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔋</div>
+      <h3>Low-Power ESP32 Core</h3>
+      <p>Deep sleep mode between sensor reads extends battery life significantly. Designed for deployment in areas with intermittent power supply.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS TEASER -->
+<section class="how-teaser">
+  <div class="how-teaser-inner">
+    <div class="how-teaser-text">
+      <div class="section-label">System Architecture</div>
+      <h2>From Sensor to Dashboard in Milliseconds</h2>
+      <p>The ESP32 microcontroller reads from the HC-SR04 ultrasonic sensor every 5 seconds, processes fill-level data, and pushes it to ThingSpeak via REST API over WiFi. The web dashboard polls the API for live updates.</p>
+      <a href="how-it-works.html" class="btn-primary" style="margin-top:2rem;display:inline-block;">Full Technical Breakdown →</a>
+    </div>
+    <div class="flow-diagram">
+      <div class="flow-step">
+        <div class="flow-icon">🗑️</div>
+        <div class="flow-label">Smart Bin<br/><small>HC-SR04 + IR</small></div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-icon">🔌</div>
+        <div class="flow-label">ESP32<br/><small>WiFi Module</small></div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-icon">☁️</div>
+        <div class="flow-label">ThingSpeak<br/><small>REST API</small></div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-icon">📊</div>
+        <div class="flow-label">Dashboard<br/><small>Web App</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS SECTION -->
+<section class="metrics-section">
+  <div class="section-label">Impact</div>
+  <h2>Measurable Results</h2>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-big">30%</div>
+      <div class="metric-desc">Reduction in unnecessary collection trips through threshold-based routing</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-big">3+</div>
+      <div class="metric-desc">Waste categories validated: organic, dry recyclable, and general waste</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-big">5s</div>
+      <div class="metric-desc">Sensor polling interval — near real-time visibility on every bin</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-big">∞</div>
+      <div class="metric-desc">Scalable across hundreds of bins per city zone via cloud infrastructure</div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section class="tech-stack">
+  <div class="section-label">Tech Stack</div>
+  <h2>Hardware + Software, United</h2>
+  <div class="tech-grid">
+    <div class="tech-item"><span>ESP32</span><small>Microcontroller</small></div>
+    <div class="tech-item"><span>HC-SR04</span><small>Ultrasonic Sensor</small></div>
+    <div class="tech-item"><span>IR Sensor</span><small>Proximity Detection</small></div>
+    <div class="tech-item"><span>SG90 Servo</span><small>Lid Actuator</small></div>
+    <div class="tech-item"><span>ThingSpeak</span><small>IoT Cloud Platform</small></div>
+    <div class="tech-item"><span>REST API</span><small>Data Transport</small></div>
+    <div class="tech-item"><span>Arduino IDE</span><small>Firmware</small></div>
+    <div class="tech-item"><span>HTML/CSS/JS</span><small>Web Dashboard</small></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Ready to See It Live?</h2>
+    <p>View the real-time dashboard, explore alerts, or read the full technical breakdown.</p>
+    <div class="cta-buttons">
+      <a href="dashboard.html" class="btn-primary">Open Dashboard</a>
+      <a href="alerts.html" class="btn-outline">View Alert Logs</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo-icon">🗑️</span> <strong>Intellibin</strong>
+      <p>Smart Waste Intelligence for Smart Cities.</p>
+    </div>
+    <div class="footer-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="alerts.html">Alerts</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-credit">
+      Built by <strong>Tannu Yadav</strong> · VIT-AP University · 2026
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

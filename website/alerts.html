@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alerts — Intellibin</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span class="logo-icon">🗑️</span><span>Intelli<strong>bin</strong></span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="alerts.html" class="active">Alerts</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="dashboard.html" class="btn-nav">Live Dashboard →</a>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+<div class="alerts-page">
+  <div class="section-label">System Alerts</div>
+  <h1>Alert Log</h1>
+  <p style="color:var(--text2);margin-bottom:1.5rem;">All threshold breaches, system events, and collection notifications are logged here in real time.</p>
+
+  <div class="alert-filters">
+    <button class="filter-btn active" onclick="filterAlerts('all',this)">All</button>
+    <button class="filter-btn" onclick="filterAlerts('critical',this)">🔴 Critical</button>
+    <button class="filter-btn" onclick="filterAlerts('warning',this)">🟡 Warning</button>
+    <button class="filter-btn" onclick="filterAlerts('info',this)">🔵 Info</button>
+    <button class="filter-btn" onclick="filterAlerts('resolved',this)">🟢 Resolved</button>
+  </div>
+
+  <div class="alert-list" id="alertList"></div>
+</div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span class="logo-icon">🗑️</span> <strong>Intellibin</strong><p>Smart Waste Intelligence</p></div>
+    <div class="footer-links"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="contact.html">Contact</a></div>
+    <div class="footer-credit">Built by <strong>Tannu Yadav</strong> · VIT-AP · 2026</div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+const ALERTS = [
+  { type:'critical', bin:'BIN-001', zone:'Zone A', msg:'Fill level reached 91% — municipal alert dispatched', time:'Today, 14:32' },
+  { type:'critical', bin:'BIN-003', zone:'Zone B', msg:'Fill level reached 94% — urgent collection required', time:'Today, 13:15' },
+  { type:'warning',  bin:'BIN-009', zone:'Zone D', msg:'Fill level crossed 80% threshold — collection scheduled', time:'Today, 12:50' },
+  { type:'warning',  bin:'BIN-005', zone:'Zone B', msg:'Fill level at 78% — approaching collection threshold', time:'Today, 12:10' },
+  { type:'warning',  bin:'BIN-004', zone:'Zone B', msg:'Battery level low — 18% remaining, service required', time:'Today, 11:45' },
+  { type:'info',     bin:'BIN-007', zone:'Zone C', msg:'Lid actuated via IR trigger — object detected', time:'Today, 11:30' },
+  { type:'info',     bin:'BIN-002', zone:'Zone A', msg:'WiFi reconnected after 12s interruption', time:'Today, 10:55' },
+  { type:'info',     bin:'BIN-011', zone:'Zone D', msg:'Firmware OTA update applied successfully — v2.1.3', time:'Today, 09:20' },
+  { type:'resolved', bin:'BIN-001', zone:'Zone A', msg:'Bin emptied and reset — fill level now 8%', time:'Today, 08:45' },
+  { type:'resolved', bin:'BIN-006', zone:'Zone C', msg:'Critical alert resolved — collection completed', time:'Yesterday, 18:10' },
+  { type:'resolved', bin:'BIN-010', zone:'Zone D', msg:'Battery replaced — now at 100%', time:'Yesterday, 15:30' },
+  { type:'critical', bin:'BIN-008', zone:'Zone C', msg:'Sensor malfunction detected — HC-SR04 not responding', time:'Yesterday, 14:05' },
+  { type:'info',     bin:'BIN-012', zone:'Zone A', msg:'Bin deployed and online — initial fill 5%', time:'Yesterday, 09:00' },
+  { type:'warning',  bin:'BIN-011', zone:'Zone D', msg:'Intermittent WiFi signal — data gaps detected', time:'2 days ago, 16:30' },
+  { type:'resolved', bin:'BIN-011', zone:'Zone D', msg:'WiFi issue resolved — full connectivity restored', time:'2 days ago, 17:00' },
+];
+
+let currentFilter = 'all';
+
+function renderAlerts(filter) {
+  const list = document.getElementById('alertList');
+  const icons = { critical:'🔴', warning:'🟡', info:'🔵', resolved:'🟢' };
+  const tags  = { critical:'CRITICAL', warning:'WARNING', info:'INFO', resolved:'RESOLVED' };
+  const filtered = filter === 'all' ? ALERTS : ALERTS.filter(a => a.type === filter);
+  list.innerHTML = filtered.map(a => `
+    <div class="alert-item ${a.type === 'resolved' ? 'resolved' : a.type}">
+      <span class="alert-icon">${icons[a.type]}</span>
+      <div class="alert-body">
+        <div class="alert-title">${a.bin} · ${a.zone} — ${a.msg}</div>
+        <div class="alert-meta">${a.time}</div>
+      </div>
+      <span class="alert-tag ${a.type === 'resolved' ? 'resolved' : a.type}">${tags[a.type]}</span>
+    </div>
+  `).join('');
+  if (!filtered.length) list.innerHTML = '<p style="color:var(--text3);padding:2rem;text-align:center;">No alerts found for this filter.</p>';
+}
+
+function filterAlerts(type, btn) {
+  currentFilter = type;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAlerts(type);
+}
+
+renderAlerts('all');
+</script>
+</body>
+</html>
