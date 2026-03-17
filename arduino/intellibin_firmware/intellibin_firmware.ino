@@ -20,13 +20,13 @@
 #include <ArduinoJson.h>
 
 // ===== WiFi Credentials =====
-const char* WIFI_SSID     = "YOUR_WIFI_SSID";
-const char* WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
+const char* WIFI_SSID     = "VITAP-HOSTEL";
+const char* WIFI_PASSWORD = "#p221weajuu";
 
 // ===== ThingSpeak Config =====
-const char* THINGSPEAK_WRITE_KEY = "YOUR_WRITE_API_KEY";
+const char* THINGSPEAK_WRITE_KEY = "WSEQMLGQHXTTQ744";
 const char* THINGSPEAK_URL       = "http://api.thingspeak.com/update";
-const long  CHANNEL_ID           = 0000000; // Replace with your channel ID
+const long  CHANNEL_ID           = 3301885; // Replace with your channel ID
 
 // ===== Municipal Alert Endpoint (optional) =====
 const char* ALERT_ENDPOINT = "https://your-alert-server.com/api/alert";
