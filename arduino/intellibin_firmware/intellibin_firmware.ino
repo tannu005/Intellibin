@@ -29,7 +29,7 @@ const char* THINGSPEAK_URL       = "http://api.thingspeak.com/update";
 const long  CHANNEL_ID           = 3301885; // Replace with your channel ID
 
 // ===== Municipal Alert Endpoint (optional) =====
-const char* ALERT_ENDPOINT = "https://your-alert-server.com/api/alert";
+const char* ALERT_ENDPOINT = "https://intellibin-ui9s.onrender.com/";
 const char* BIN_ID         = "BIN-001";
 const char* ZONE           = "Zone A";
 
